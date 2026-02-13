@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Refurbished Electronics Chatbot</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        #chatbox {
+            width: 500px;
+            height: 500px;
+            border-radius: 15px;
+            background: #1e1e2e;
+            padding: 20px;
+            overflow-y: scroll;
+            margin: 20px auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        #chatbox p {
+            padding: 10px 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            line-height: 1.5;
+        }
+        #chatbox p b {
+            color: #a78bfa;
+        }
+        #chatbox p {
+            color: #e0e0e0;
+        }
+        input {
+            width: 70%;
+            padding: 12px 15px;
+            border: 2px solid #a78bfa;
+            border-radius: 25px;
+            background: #2a2a3e;
+            color: white;
+            font-size: 14px;
+            outline: none;
+        }
+        input::placeholder {
+            color: #888;
+        }
+        button {
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-left: 10px;
+            transition: transform 0.2s;
+        }
+        button:hover {
+            transform: scale(1.05);
+        }
+        h2 {
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+
+<h2 style="text-align:center;">Refurbished Devices Shopping Assistant</h2>
+
+<div id="chatbox"></div>
+
+<div style="text-align:center;">
+    <input type="text" id="userInput" placeholder="Ask for phones or laptops...">
+    <button onclick="sendMessage()">Send</button>
+</div>
+
+<script>
+function sendMessage() {
+    let input = document.getElementById("userInput").value;
+    let chatbox = document.getElementById("chatbox");
+
+    chatbox.innerHTML += "<p><b>You:</b> " + input + "</p>";
+
+    fetch("/chat", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({message: input})
+    })
+    .then(response => response.json())
+    .then(data => {
+        chatbox.innerHTML += "<p><b>Bot:</b><br>" + data.response.replace(/\n/g, "<br>") + "</p>";
+        chatbox.scrollTop = chatbox.scrollHeight;
+    });
+
+    document.getElementById("userInput").value = "";
+}
+</script>
+
+</body>
+</html>
